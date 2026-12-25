@@ -10,7 +10,9 @@
 			"com.realsurvival.test.FrostDiscsTest",
 			"com.realsurvival.test.WardenPickaxeTest",
 			"com.realsurvival.test.ModelLooksTest",
-			"com.realsurvival.test.BloodMaskTest"
+			"com.realsurvival.test.BloodMaskTest",
+			"com.realsurvival.test.FrostDiscEnchantTest",
+			"com.realsurvival.test.FrostImmunityTest"
 		]
 	},
 	"depends": {

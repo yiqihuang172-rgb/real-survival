@@ -50,6 +50,7 @@ public final class FrostDiscs {
 		.stacksTo(1)
 		.rarity(Rarity.EPIC)
 		.fireResistant()
+		.enchantable(15)
 		.attributes(FrostDiscItem.ATTRIBUTES)
 		.component(DataComponents.LORE, new ItemLore(List.of(
 			lore("unique", ChatFormatting.AQUA), lore("throw", ChatFormatting.GRAY), lore("bounce", ChatFormatting.GRAY), lore("shatter", ChatFormatting.GRAY)

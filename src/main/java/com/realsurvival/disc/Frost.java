@@ -17,13 +17,17 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
-/** Frost on a living target: three stacks freeze it solid, and a melee hit shatters the ice. */
-public record Frost(int stacks, long expiresAt, long frozenUntil) {
+/**
+ * Frost on a living target: three stacks freeze it solid, and a melee hit shatters the ice. Once the ice is gone, the
+ * target cannot gather frost again until immuneUntil.
+ */
+public record Frost(int stacks, long expiresAt, long frozenUntil, long immuneUntil) {
 	public static final float SHATTER_DAMAGE = 4.0F;
 	private static final int STACKS_TO_FREEZE = 3;
 	private static final int STACK_TICKS = 120;
 	private static final int FREEZE_TICKS = 30;
-	private static final Frost NONE = new Frost(0, 0, 0);
+	private static final int IMMUNE_TICKS = 100;
+	private static final Frost NONE = new Frost(0, 0, 0, 0);
 	private static final AttachmentType<Frost> TYPE = AttachmentRegistry.create(RealSurvival.id("frost"));
 
 	static void init() {
@@ -50,13 +54,16 @@ public record Frost(int stacks, long expiresAt, long frozenUntil) {
 		}
 		slow(target, 80);
 		Frost old = target.getAttachedOrElse(TYPE, NONE);
+		if (old.immuneUntil > now) {
+			return;
+		}
 		int stacks = (old.expiresAt > now ? old.stacks : 0) + 1;
 		if (stacks < STACKS_TO_FREEZE) {
-			target.setAttached(TYPE, new Frost(stacks, now + STACK_TICKS, 0));
+			target.setAttached(TYPE, new Frost(stacks, now + STACK_TICKS, 0, 0));
 			return;
 		}
 
-		target.setAttached(TYPE, new Frost(0, 0, now + FREEZE_TICKS));
+		target.setAttached(TYPE, new Frost(0, 0, now + FREEZE_TICKS, now + FREEZE_TICKS + IMMUNE_TICKS));
 		target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, FREEZE_TICKS, 9));
 		target.setTicksFrozen(target.getTicksRequiredToFreeze() + FREEZE_TICKS * 2);
 		target.setDeltaMovement(Vec3.ZERO);
@@ -67,7 +74,7 @@ public record Frost(int stacks, long expiresAt, long frozenUntil) {
 	}
 
 	static void shatter(LivingEntity target, ServerLevel level) {
-		target.removeAttached(TYPE);
+		target.setAttached(TYPE, new Frost(0, 0, 0, level.getGameTime() + IMMUNE_TICKS));
 		target.setTicksFrozen(0);
 		Vec3 middle = target.getBoundingBox().getCenter();
 		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState()), middle.x, middle.y, middle.z, 60,

@@ -11,7 +11,7 @@ Minecraft Java 版 **26.4.1** 的 Fabric 模组：口渴、体温，加上三件
 1. 安装 **Minecraft Java 版 26.4.1**，先启动过一次。
 2. 到 [fabricmc.net/use](https://fabricmc.net/use/) 安装 **Fabric Loader 0.20.1 或更新**，游戏版本选 26.4.1。
 3. 下载 [Fabric API](https://modrinth.com/mod/fabric-api) 的 **26.4.1** 版本。
-4. 在本页右边的 **Releases** 下载 `realsurvival-1.0.0.jar`（不要下载 Source code）。
+4. 在本页右边的 **Releases** 下载 `realsurvival-1.1.0.jar`（不要下载 Source code）。
 5. 把两个 `.jar` 放进 `.minecraft/mods` 文件夹。Windows 按 `Win + R`，输入 `%appdata%\.minecraft` 就能找到，没有 `mods` 就新建一个。
 6. 在启动器选择 Fabric 26.4.1，开始游戏。
 
@@ -38,7 +38,8 @@ Minecraft Java 版 **26.4.1** 的 Fabric 模组：口渴、体温，加上三件
 
 - 左右手各拿一个，可以近战。
 - 右键先丢右手的，再丢左手的，会绕椭圆飞回来，碰墙会反弹并加速。
-- 飞盘命中 3 次会冻住敌人，再用近战打碎。
+- 飞盘命中 3 次会冻住敌人，再用近战打碎。解冻后 5 秒内不会再被冻住，但照样会受伤和减速。
+- 可以附魔：锋利、亡灵杀手、节肢杀手、抢夺、忠诚（飞得更快）。两个飞盘要分开附魔，近战和丢出去都有效。
 - 每个世界只能有一副。
 
 ### 监守者之镐
@@ -76,10 +77,10 @@ Minecraft Java 版 **26.4.1** 的 Fabric 模组：口渴、体温，加上三件
 
 ## English
 
-**Install:** Minecraft Java 26.4.1, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer and [Fabric API](https://modrinth.com/mod/fabric-api) for 26.4.1. Download `realsurvival-1.0.0.jar` from **Releases** and put both jars into `.minecraft/mods`. In multiplayer the server and every player need the mod.
+**Install:** Minecraft Java 26.4.1, [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer and [Fabric API](https://modrinth.com/mod/fabric-api) for 26.4.1. Download `realsurvival-1.1.0.jar` from **Releases** and put both jars into `.minecraft/mods`. In multiplayer the server and every player need the mod.
 
 - **Thirst and body temperature:** drink, or sneak and right-click water with an empty hand. Keep warm in the cold and cool in the heat.
-- **Frost discs:** one for each hand. Right-click throws them; they return, bounce off walls and speed up. Three thrown hits freeze a target, a melee hit then shatters the ice. One pair per world.
+- **Frost discs:** one for each hand. Right-click throws them; they return, bounce off walls and speed up. Three thrown hits freeze a target, a melee hit then shatters the ice. The target then cannot be frozen again for 5 seconds. Takes Sharpness, Smite, Bane of Arthropods, Looting and Loyalty (faster flight); enchant each disc separately. One pair per world.
 - **Warden pickaxe:** digs 3×3, or one block while sneaking. Right-click reveals ores within 10 blocks.
 - **Blood chain mask:** wear it and mark two points with right-click to send out a crimson wave that causes bleeding and blindness.
 

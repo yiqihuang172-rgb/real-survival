@@ -1,10 +1,15 @@
 package com.realsurvival.disc;
 
+import java.util.Set;
 import java.util.UUID;
 
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
+
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -26,6 +31,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
@@ -36,6 +43,9 @@ public class FrostDiscItem extends Item {
 		.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 5.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
 		.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
 		.build();
+	/** The enchantments that do something for a disc, in the hand or in the air. It never wears out and must not set anything on fire. */
+	private static final Set<ResourceKey<Enchantment>> ENCHANTMENTS = Set.of(
+		Enchantments.SHARPNESS, Enchantments.SMITE, Enchantments.BANE_OF_ARTHROPODS, Enchantments.LOOTING, Enchantments.LOYALTY);
 	/** Keeps one long click from throwing both discs. */
 	private static final int THROW_COOLDOWN = 8;
 
@@ -55,6 +65,11 @@ public class FrostDiscItem extends Item {
 	private static void setReady(ItemStack stack) {
 		stack.remove(FrostDiscs.BACK_AT);
 		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ATTRIBUTES);
+	}
+
+	@Override
+	public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
+		return enchantment.unwrapKey().filter(ENCHANTMENTS::contains).isPresent();
 	}
 
 	/** The game asks the main hand first, so the off hand throws only while the main hand's disc is away. */

@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -59,6 +60,7 @@ public class FrostDiscRenderer extends EntityRenderer<FrostDisc, FrostDiscRender
 		super.extractRenderState(disc, state, partialTicks);
 		ItemStack stack = new ItemStack(FrostDiscs.ITEM);
 		stack.set(FrostDiscs.LEFT, disc.isLeft());
+		stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, disc.isEnchanted());
 		this.itemModels.updateForNonLiving(state.disc, stack, ItemDisplayContext.NONE, disc);
 		float direction = disc.isLeft() ? -1.0F : 1.0F;
 		state.velocity = disc.getDeltaMovement();

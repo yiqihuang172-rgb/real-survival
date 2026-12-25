@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,6 +23,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
@@ -41,6 +43,7 @@ public class FrostDisc extends Projectile {
 	/** A disc is home after this many ticks at the latest. */
 	public static final int MAX_LIFE = 140;
 	private static final EntityDataAccessor<Boolean> LEFT = SynchedEntityData.defineId(FrostDisc.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> ENCHANTED = SynchedEntityData.defineId(FrostDisc.class, EntityDataSerializers.BOOLEAN);
 	private static final double RANGE = 14.0;
 	private static final double MAX_HALF_WIDTH = 1.2;
 	/** How far beside the crosshair a creature may be and still be aimed at. */
@@ -48,6 +51,8 @@ public class FrostDisc extends Projectile {
 	/** How fast the far end follows a walking target, in blocks per tick. */
 	private static final double TRACKING_SPEED = 0.6;
 	private static final double SPEED = 1.25;
+	/** Each level of loyalty makes the disc this much faster. */
+	private static final double LOYALTY_SPEED = 0.25;
 	private static final double BOUNCE_ACCELERATION = 1.3;
 	private static final double MAX_SPEED = 3.2;
 	private static final int MAX_BOUNCES = 4;
@@ -60,6 +65,9 @@ public class FrostDisc extends Projectile {
 
 	private final Set<UUID> alreadyHit = new HashSet<>();
 	private @Nullable UUID pair;
+	/** The item as it was thrown, for its enchantments. */
+	private ItemStack weapon = ItemStack.EMPTY;
+	private int loyalty;
 	private Course course = Course.ELLIPSE;
 	private boolean fromRightArm;
 	// The ellipse: it starts at start, and its far end is start + forward * length.
@@ -85,7 +93,11 @@ public class FrostDisc extends Projectile {
 		this(FrostDiscs.ENTITY, level);
 		this.setOwner(owner);
 		this.pair = stack.get(FrostDiscs.PAIR_ID);
+		this.weapon = stack.copy();
+		this.loyalty = EnchantmentHelper.getTridentReturnToOwnerAcceleration(level, stack, this);
+		this.speed = SPEED * (1.0 + LOYALTY_SPEED * this.loyalty);
 		this.entityData.set(LEFT, FrostDiscItem.isLeft(stack));
+		this.entityData.set(ENCHANTED, stack.isEnchanted());
 		this.fromRightArm = fromRightArm;
 		this.start = hand(owner, fromRightArm);
 		this.setPos(this.start);
@@ -96,10 +108,15 @@ public class FrostDisc extends Projectile {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		builder.define(LEFT, false);
+		builder.define(ENCHANTED, false);
 	}
 
 	public boolean isLeft() {
 		return this.entityData.get(LEFT);
+	}
+
+	public boolean isEnchanted() {
+		return this.entityData.get(ENCHANTED);
 	}
 
 	public int bounces() {
@@ -135,7 +152,7 @@ public class FrostDisc extends Projectile {
 		}
 		double a = this.length / 2.0;
 		double lap = 2.0 * Math.PI * Math.sqrt((a * a + this.halfWidth * this.halfWidth) / 2.0);
-		this.lapTicks = Math.max(10, Mth.ceil(lap / SPEED));
+		this.lapTicks = Math.max(10, Mth.ceil(lap / this.speed));
 	}
 
 	private void setFarEnd(Vec3 farEnd) {
@@ -232,7 +249,7 @@ public class FrostDisc extends Projectile {
 			}
 			case HOME -> {
 				Vec3 way = hand.subtract(this.position());
-				this.speed = Math.min(MAX_SPEED, this.speed + 0.1);
+				this.speed = Math.min(MAX_SPEED, this.speed + 0.1 * (1 + this.loyalty));
 				if (way.length() <= this.speed) {
 					this.arrive(level, owner);
 				} else {
@@ -305,7 +322,9 @@ public class FrostDisc extends Projectile {
 			// Both discs may land in the same moment, and each one should count.
 			living.damageCooldownTime = 0;
 		}
-		if (target.hurtServer(level, this.damageSources().thrown(this, owner), damage) && target instanceof LivingEntity living) {
+		DamageSource source = this.damageSources().thrown(this, owner);
+		damage = EnchantmentHelper.modifyDamage(level, this.weapon, target, source, damage);
+		if (target.hurtServer(level, source, damage) && target instanceof LivingEntity living) {
 			Frost.addStack(living, level);
 		}
 		Vec3 at = target.getBoundingBox().getCenter();
