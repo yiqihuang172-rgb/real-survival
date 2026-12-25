@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"D": "minecraft:diamond",
+		"C": "minecraft:sculk_catalyst",
+		"E": "minecraft:echo_shard",
+		"S": "minecraft:stick"
+	},
+	"pattern": [
+		"DCD",
+		"ESE",
+		" S "
+	],
+	"result": {
+		"id": "realsurvival:warden_pickaxe"
+	}
+}

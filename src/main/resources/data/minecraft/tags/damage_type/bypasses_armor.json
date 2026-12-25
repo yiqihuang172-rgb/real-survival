@@ -1,0 +1,8 @@
+{
+	"values": [
+		"realsurvival:dehydration",
+		"realsurvival:hypothermia",
+		"realsurvival:heatstroke",
+		"realsurvival:bleeding"
+	]
+}

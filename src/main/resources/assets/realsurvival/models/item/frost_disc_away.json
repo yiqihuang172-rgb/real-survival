@@ -1,0 +1,76 @@
+{
+	"parent": "minecraft:item/handheld",
+	"textures": {
+		"layer0": "realsurvival:item/frost_disc_away"
+	},
+	"display": {
+		"firstperson_righthand": {
+			"rotation": [
+				0,
+				-90,
+				25
+			],
+			"translation": [
+				0.2,
+				3.4,
+				0.6
+			],
+			"scale": [
+				0,
+				0,
+				0
+			]
+		},
+		"firstperson_lefthand": {
+			"rotation": [
+				0,
+				90,
+				-25
+			],
+			"translation": [
+				0.2,
+				3.4,
+				0.6
+			],
+			"scale": [
+				0,
+				0,
+				0
+			]
+		},
+		"thirdperson_righthand": {
+			"rotation": [
+				0,
+				-90,
+				55
+			],
+			"translation": [
+				0,
+				4,
+				0.5
+			],
+			"scale": [
+				0,
+				0,
+				0
+			]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [
+				0,
+				90,
+				-55
+			],
+			"translation": [
+				0,
+				4,
+				0.5
+			],
+			"scale": [
+				0,
+				0,
+				0
+			]
+		}
+	}
+}

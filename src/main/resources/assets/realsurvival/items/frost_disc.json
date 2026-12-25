@@ -1,0 +1,31 @@
+{
+	"model": {
+		"type": "minecraft:condition",
+		"property": "minecraft:has_component",
+		"component": "realsurvival:back_at",
+		"on_true": {
+			"type": "minecraft:model",
+			"model": "realsurvival:item/frost_disc_away"
+		},
+		"on_false": {
+			"type": "minecraft:select",
+			"property": "minecraft:component",
+			"component": "realsurvival:left",
+			"cases": [
+				{
+					"when": true,
+					"model": {
+						"type": "realsurvival:spinning",
+						"model": "realsurvival:item/frost_disc_left",
+						"degrees_per_second": 150.0
+					}
+				}
+			],
+			"fallback": {
+				"type": "realsurvival:spinning",
+				"model": "realsurvival:item/frost_disc_right",
+				"degrees_per_second": -150.0
+			}
+		}
+	}
+}

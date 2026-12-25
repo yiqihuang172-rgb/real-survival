@@ -1,0 +1,17 @@
+{
+	"type": "realsurvival:frost_disc",
+	"category": "equipment",
+	"key": {
+		"B": "minecraft:blue_ice",
+		"I": "minecraft:iron_ingot",
+		"D": "minecraft:diamond"
+	},
+	"pattern": [
+		"BIB",
+		"IDI",
+		"BIB"
+	],
+	"result": {
+		"id": "realsurvival:frost_disc"
+	}
+}
